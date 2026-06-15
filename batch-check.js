@@ -1,21 +1,22 @@
 import { checkBatch } from './index.js';
 
 // ===================== CONFIG =====================
+// Set via environment variables or edit the placeholders below.
+// Never commit real passwords or tunnel URLs.
 const SERVER_URL = process.env.BB_SERVER_URL || 'https://your-tunnel.trycloudflare.com';
 const PASSWORD   = process.env.BB_PASSWORD     || 'your-bluebubbles-password';
-// ==================================================
 
-// Add numbers here (with or without +, with or without spaces)
+// Add numbers here (with or without +, with or without spaces).
+// Example placeholders only — replace at runtime.
 const NUMBERS = [
-  '0450984219',
-  '0403143577',
-  '0431182663',
-  // ... add more
+  // '+61400123456',
+  // '0400 123 456',
 ];
+// ==================================================
 
 async function main() {
   if (NUMBERS.length === 0) {
-    console.log('Edit batch-check.js and add numbers to the NUMBERS array.');
+    console.log('Edit batch-check.js and add numbers to the NUMBERS array, or set BB_NUMBERS as JSON.');
     process.exit(0);
   }
 
@@ -33,10 +34,10 @@ async function main() {
       console.log(`${r.address.padEnd(16)} ⚠️  ERROR: ${r.error}`);
     } else if (r.available) {
       imessage.push(r);
-      console.log(`${r.address.padEnd(16)} ✅ iMessage`);
+      console.log(`${r.address.padEnd(16)} ✅ iMessage${r.cached ? ' (cached)' : ''}${r.stale ? ' [stale]' : ''}`);
     } else {
       smsOnly.push(r);
-      console.log(`${r.address.padEnd(16)} ❌ SMS only`);
+      console.log(`${r.address.padEnd(16)} ❌ SMS only${r.cached ? ' (cached)' : ''}${r.stale ? ' [stale, refresh queued]' : ''}`);
     }
   }
 
@@ -56,4 +57,7 @@ async function main() {
   }
 }
 
-main().catch(console.error);
+main().catch((err) => {
+  console.error('Fatal:', err.message);
+  process.exit(1);
+});

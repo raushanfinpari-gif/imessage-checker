@@ -1,7 +1,7 @@
 {
   "name": "imessage-checker",
   "version": "1.0.0",
-  "description": "Check if a phone number has iMessage via BlueBubbles Private API",
+  "description": "Check if a phone number or email supports iMessage via BlueBubbles Private API",
   "main": "index.js",
   "type": "module",
   "scripts": {
@@ -11,7 +11,13 @@
   "dependencies": {
     "axios": "^1.7.0"
   },
-  "keywords": ["imessage", "bluebubbles", "availability", "sms"],
+  "keywords": [
+    "imessage",
+    "bluebubbles",
+    "availability",
+    "sms",
+    "apple"
+  ],
   "author": "",
   "license": "MIT"
 }
